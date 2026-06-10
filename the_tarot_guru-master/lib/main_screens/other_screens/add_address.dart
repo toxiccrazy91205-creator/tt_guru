@@ -1,0 +1,266 @@
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:the_tarot_guru/l10n/app_localizations.dart';
+
+class AddAddressScreen extends StatefulWidget {
+  const AddAddressScreen({super.key});
+
+  @override
+  _AddAddressScreenState createState() => _AddAddressScreenState();
+}
+
+class _AddAddressScreenState extends State<AddAddressScreen> {
+  final _formKey = GlobalKey<FormState>();
+
+  final TextEditingController _billingNameController = TextEditingController();
+  final TextEditingController _addressLine1Controller = TextEditingController();
+  final TextEditingController _addressLine2Controller = TextEditingController();
+  final TextEditingController _postalCodeController = TextEditingController();
+  final TextEditingController _cityController = TextEditingController();
+  final TextEditingController _stateController = TextEditingController();
+  final TextEditingController _countryController = TextEditingController();
+
+  Future<void> _submitAddress() async {
+    if (_formKey.currentState!.validate()) {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      int userId = prefs.getInt('userid') ?? 0;
+      String firstName = prefs.getString('firstName') ?? '';
+      String lastName = prefs.getString('lastName') ?? '';
+
+      try {
+        String uri = "https://thetarotguru.com/tarotapi/addresses.php";
+        var requestBody = {
+          "type": "addAddress",
+          "user_id": userId.toString(),
+          "billing_name": _billingNameController.text,
+          "address_line1": _addressLine1Controller.text,
+          "address_line2": _addressLine2Controller.text,
+          "postal_code": _postalCodeController.text,
+          "city": _cityController.text,
+          "state": _stateController.text,
+          "country": _countryController.text,
+          "user_name": firstName + lastName,
+        };
+
+
+        var response = await http.post(Uri.parse(uri), body: requestBody);
+
+        if (response.statusCode == 200) {
+          Navigator.of(context).pop(); // Close the screen
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Failed to add address. Please try again later.'),
+            ),
+          );
+        }
+      } catch (e) {
+        // Handle network or other errors
+        // Show error message to the user
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Error adding address. Please try again later.'),
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.addaddress),
+      ),
+      backgroundColor: Colors.white,
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            children: [
+              TextFormField(
+                controller: _billingNameController,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.billingname,
+                  labelStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.lightGreen.withValues(alpha: 0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.bilingnameplaceholder;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16.0),
+              TextFormField(
+                controller: _addressLine1Controller,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.addressline1,
+                  labelStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.lightGreen.withValues(alpha: 0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.addressline1placeholder;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16.0),
+              TextFormField(
+                controller: _addressLine2Controller,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.addressline2,
+                  labelStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.lightGreen.withValues(alpha: 0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+              ),
+              const SizedBox(height: 16.0),
+              TextFormField(
+                controller: _postalCodeController,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.postalcode,
+                  labelStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.lightGreen.withValues(alpha: 0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.postalcodelaceholder;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16.0),
+              TextFormField(
+                controller: _cityController,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.citylabel,
+                  labelStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.lightGreen.withValues(alpha: 0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.citylabellaceholder;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16.0),
+              TextFormField(
+                controller: _stateController,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.statelabel,
+                  labelStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.lightGreen.withValues(alpha: 0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.stateplaceholder;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16.0),
+              TextFormField(
+                controller: _countryController,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.countrylabel,
+                  labelStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.lightGreen.withValues(alpha: 0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.cuntryplaceholder;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 32.0),
+              ElevatedButton(
+                onPressed: _submitAddress,
+                style: ButtonStyle(
+                  backgroundColor: WidgetStateProperty.all<Color>(Colors.black),
+                  minimumSize: WidgetStateProperty.all<Size>(const Size(double.infinity, 50)),
+                ),
+                child: Text(
+                  '${AppLocalizations.of(context)!.submitbuttonlabel}',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18.0,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
