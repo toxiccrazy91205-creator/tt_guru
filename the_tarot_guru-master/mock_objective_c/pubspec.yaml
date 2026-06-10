@@ -1,5 +1,0 @@
-name: objective_c
-description: A mock package to bypass native asset build hook bugs on Windows.
-version: 9.4.1
-environment:
-  sdk: ">=3.0.0 <4.0.0"
