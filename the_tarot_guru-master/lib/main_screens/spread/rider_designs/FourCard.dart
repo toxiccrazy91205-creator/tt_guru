@@ -194,7 +194,7 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
   Widget build(BuildContext context) {
 
     double screenWidth = MediaQuery.of(context).size.width * 0.9;
-    double screenHeight = MediaQuery.of(context).size.height * 0.7;
+    double screenHeight = MediaQuery.of(context).size.height * 0.75;
     double imageAspectRatio = 2600 / 1480;
 
     double containerWidth = screenWidth / 2 -10;
@@ -242,7 +242,9 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
                           color: Colors.transparent,
                           width: screenWidth,
                           height: screenHeight,
-                          child: Stack(
+                          child: Transform.scale(
+                            scale: 1.25,
+                            child: Stack(
                             children: [
                               Align(
                                 alignment: Alignment.bottomLeft,
@@ -345,11 +347,10 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
                                   ],
                                 ),
                               ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card1Controller, card1Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                       flipCardController: _card1Controller,
                                       initialPosition: Offset((screenWidth/2)-(containerWidth+4),(screenHeight/2)-((containerHeightWithAspectRatio/2)+containerHeightWithAspectRatio/2+5)),// Align to bottom left
                                       containerChild: Container(
@@ -366,12 +367,10 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card2Controller, card2Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                       flipCardController: _card2Controller,
                                       initialPosition: Offset((screenWidth/2)+3,(screenHeight/2)-((containerHeightWithAspectRatio/2)+containerHeightWithAspectRatio/2+5)), // Align to bottom left
                                       containerChild: Container(
@@ -388,12 +387,10 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card3Controller, card3Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card3Controller, card3Status),
                                       flipCardController: _card3Controller,
                                       initialPosition: Offset((screenWidth/2)-(containerWidth+4),(screenHeight/2)+5-((containerHeightWithAspectRatio/2)-containerHeightWithAspectRatio/2)),// Align to bottom left
                                       containerChild: Container(
@@ -410,12 +407,10 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card4Controller, card4Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card4Controller, card4Status),
                                       flipCardController: _card4Controller,
                                       initialPosition: Offset((screenWidth/2)+3,(screenHeight/2)+5-((containerHeightWithAspectRatio/2)-containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -432,7 +427,6 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image4category/$image4'
                                   ),
                                 ),
-                              ),
 
                               Align(
                                 alignment: Alignment.bottomLeft,
@@ -504,7 +498,8 @@ class _RiderFourCardScreenState extends State<RiderFourCardScreen> with TickerPr
                                 ),
                               ),
                             ],
-                          )
+                          ),
+                        ),
                       ),
                     ),
                     RevealCard(

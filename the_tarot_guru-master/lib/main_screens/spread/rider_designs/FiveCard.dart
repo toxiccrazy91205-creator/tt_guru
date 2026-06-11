@@ -265,7 +265,9 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                           ),
                           width: screenWidth,
                           height: screenHeight,
-                          child: Stack(
+                          child: Transform.scale(
+                            scale: 1.25,
+                            child: Stack(
                             children: [
                               Positioned(
                                 top: screenHeight/2 - containerHeightWithAspectRatio/2,
@@ -364,11 +366,10 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                               ), // 5th
 
 
-                              GestureDetector(
-                                onTap: () => flipCard(_card1Controller, card1Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                       flipCardController: _card1Controller,
                                       initialPosition: Offset(screenWidth/2 - containerWidth/2 - (containerWidth*2) - 20,(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -385,12 +386,10 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card2Controller, card2Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                       flipCardController: _card2Controller,
                                       initialPosition: Offset( screenWidth/2 - containerWidth/2 - containerWidth - 10,(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -407,12 +406,10 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card3Controller, card3Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card3Controller, card3Status),
                                       flipCardController: _card3Controller,
                                       initialPosition: Offset(screenWidth/2 - containerWidth/2,(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -429,12 +426,10 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card4Controller, card4Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card4Controller, card4Status),
                                       flipCardController: _card4Controller,
                                       initialPosition: Offset(screenWidth/2 - containerWidth/2 + containerWidth + 10,(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -451,12 +446,10 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image4category/$image4'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card5Controller, card5Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card5Controller, card5Status),
                                       flipCardController: _card5Controller,
                                       initialPosition: Offset(screenWidth/2 - containerWidth/2 + (containerWidth*2) + 20,(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -473,7 +466,6 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image5category/$image5'
                                   ),
                                 ),
-                              ),
 
                               Positioned(
                                 top: screenHeight/2 - containerHeightWithAspectRatio/2,
@@ -531,7 +523,8 @@ class _RiderFiveCardScreenState extends State<RiderFiveCardScreen> with TickerPr
                                 ),
                               ), // 5th
                             ],
-                          )
+                          ),
+                        ),
                       ),
                     ),
                     RevealCard(

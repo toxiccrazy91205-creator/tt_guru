@@ -267,7 +267,7 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width * 0.9;
-    double screenHeight = MediaQuery.of(context).size.height * 0.7;
+    double screenHeight = MediaQuery.of(context).size.height * 0.75;
     double containerHeight = screenHeight / 7;
     double imageAspectRatio = 671 / 457;
 
@@ -540,11 +540,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                 ],
                               )
                           ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card1Controller, card1Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                   flipCardController: _card1Controller,
                                   initialPosition: Offset((screenWidth/2)-(containerWidth/2), (screenHeight/2)+10-((containerHeight/2)+(containerHeight*3))), // Align to bottom left
                                   containerChild: Container(
@@ -561,12 +560,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image8category/$image8'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card2Controller, card2Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                   flipCardController: _card2Controller,
                                   initialPosition: Offset((screenWidth/2)-((containerWidth/2)+containerWidth+10), (screenHeight/2)-(containerHeightWithAspectRatio+(containerHeightWithAspectRatio/2)+10)), // Align to bottom left
                                   containerChild: Container(
@@ -583,12 +580,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image5category/$image5'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card3Controller, card3Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card3Controller, card3Status),
                                   flipCardController: _card3Controller,
                                   initialPosition: Offset((screenWidth/2)-(containerWidth/2), (screenHeight/2)-(containerHeightWithAspectRatio+(containerHeightWithAspectRatio/2)+10)), // Align to bottom left
                                   containerChild: Container(
@@ -605,12 +600,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image6category/$image6'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card4Controller, card4Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card4Controller, card4Status),
                                   flipCardController: _card4Controller,
                                   initialPosition: Offset((screenWidth/2)+((containerWidth/2)+10), (screenHeight/2)-(containerHeightWithAspectRatio+(containerHeightWithAspectRatio/2)+10)), // Align to bottom left
                                   containerChild: Container(
@@ -627,12 +620,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image7category/$image7'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card5Controller, card5Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card5Controller, card5Status),
                                   flipCardController: _card5Controller,
                                   initialPosition: Offset((screenWidth/2)-(containerWidth/2), (screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                   containerChild: Container(
@@ -649,12 +640,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image4category/$image4'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card6Controller, card6Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card6Controller, card6Status),
                                   flipCardController: _card6Controller,
                                   initialPosition:  Offset((screenWidth/2)-(containerWidth/2), (screenHeight/2)+((containerHeightWithAspectRatio/2)+10)), // Align to bottom left
                                   containerChild: Container(
@@ -671,12 +660,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card7Controller, card7Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card7Controller, card7Status),
                                   flipCardController: _card7Controller,
                                   initialPosition:Offset((screenWidth/2)+((containerWidth/2)+10), (screenHeight/2)+((containerHeightWithAspectRatio/2)+10)), // Align to bottom left
                                   containerChild: Container(
@@ -693,12 +680,10 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card8Controller, card8Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card8Controller, card8Status),
                                   flipCardController: _card8Controller,
                                   initialPosition: Offset((screenWidth/2)-(containerWidth/2), (screenHeight/2)+(containerHeightWithAspectRatio+(containerHeightWithAspectRatio/2)+20)), // Align to bottom left
                                   containerChild: Container(
@@ -715,7 +700,6 @@ class _TheKeyScreenState extends State<TheKeyScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                               ),
                             ),
-                          ),
 
                           Align(
                               alignment: Alignment.center,

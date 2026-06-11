@@ -218,8 +218,10 @@ class _AppSelectState extends State<AppSelect> with SingleTickerProviderStateMix
               ),
             ),
           ),
-          Container(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
+          Positioned.fill(
+            child: SingleChildScrollView(
+              child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 25),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -386,7 +388,9 @@ class _AppSelectState extends State<AppSelect> with SingleTickerProviderStateMix
                   )
                 ],
               )
-          )
+            ),
+          ),
+        ),
         ],
       ),
     );

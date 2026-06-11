@@ -159,7 +159,7 @@ class _RiderTwoCardScreenState extends State<RiderTwoCardScreen> with TickerProv
   Widget build(BuildContext context) {
 
     double screenWidth = MediaQuery.of(context).size.width * 0.9;
-    double screenHeight = MediaQuery.of(context).size.height * 0.7;
+    double screenHeight = MediaQuery.of(context).size.height * 0.75;
     double imageAspectRatio = 2600 / 1480;
 
     double containerWidth = screenWidth / 2 -10;
@@ -260,11 +260,10 @@ class _RiderTwoCardScreenState extends State<RiderTwoCardScreen> with TickerProv
                                   ],
                                 ),
                               ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card1Controller, card1Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                       flipCardController: _card1Controller,
                                       initialPosition: Offset((screenWidth/2)-(containerWidth+4),(screenHeight/2)-((containerHeightWithAspectRatio/2))),// Align to bottom left
                                       containerChild: Container(
@@ -281,12 +280,10 @@ class _RiderTwoCardScreenState extends State<RiderTwoCardScreen> with TickerProv
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card2Controller, card2Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                       flipCardController: _card2Controller,
                                       initialPosition: Offset((screenWidth/2)+3,(screenHeight/2)-((containerHeightWithAspectRatio/2))), // Align to bottom left
                                       containerChild: Container(
@@ -303,7 +300,6 @@ class _RiderTwoCardScreenState extends State<RiderTwoCardScreen> with TickerProv
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                                   ),
                                 ),
-                              ),
                               Align(
                                 alignment: Alignment.bottomLeft,
                                 child: Column(

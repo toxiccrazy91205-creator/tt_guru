@@ -222,11 +222,10 @@ class _SingleCardScreenState extends State<SingleCardScreen> with TickerProvider
                               ),
                             ),
                           ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card1Controller, card1Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                   flipCardController: _card1Controller,
                                   initialPosition: Offset(((screenWidth / 2)-containerWidth/2), (screenHeight/2)-containerHeightWithAspectRatio/2), // Align to bottom left
                                   containerChild: Container(
@@ -243,7 +242,6 @@ class _SingleCardScreenState extends State<SingleCardScreen> with TickerProvider
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$imagecategory/$image1'
                               ),
                             ),
-                          ),
                           Align(
                             alignment: Alignment.center,
                             child: SizedBox(

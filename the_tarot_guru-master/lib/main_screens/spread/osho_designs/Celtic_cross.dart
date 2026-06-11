@@ -493,8 +493,10 @@ class _TheTheCelticCrossScreenState extends State<TheCelticCrossScreen> {
                       ),
                       width: screenWidth,
                       height: screenHeight,
-                      child: Stack(
-                        children: [
+                      child: Transform.scale(
+                        scale: 1.25,
+                        child: Stack(
+                          children: [
 
                           Positioned(
                             left: screenWidth/2-containerWidth*2 - containerWidth/3,
@@ -1060,6 +1062,7 @@ class _TheTheCelticCrossScreenState extends State<TheCelticCrossScreen> {
                             ),
                           ), //7th
                         ],
+                      ),
                       ),
                     ),
                   ),

@@ -52,6 +52,7 @@ class ActiveSpread extends StatefulWidget {
 
 class _ActiveSpreadState extends State<ActiveSpread> {
   bool _isAnimating = false;
+  bool _isNavigating = false;
   late List<CardInfo> cards = [];
   late final List<bool> fixedPositions;
 
@@ -134,10 +135,10 @@ class _ActiveSpreadState extends State<ActiveSpread> {
     setState(() {
       for (int i = 0; i < cards.length; i++) {
         if (!fixedPositions[i]) {
-          double newLeft = Random().nextDouble() *
-              (MediaQuery.of(context).size.width * 0.9 - 90);
-          double newTop = Random().nextDouble() *
-              (MediaQuery.of(context).size.height * 0.7 - 120);
+          double maxWidth = max(0.0, MediaQuery.of(context).size.width * 0.9 - 90);
+          double maxHeight = max(0.0, MediaQuery.of(context).size.height * 0.7 - 120);
+          double newLeft = Random().nextDouble() * maxWidth;
+          double newTop = Random().nextDouble() * maxHeight;
           cards[i].position = '$newLeft,$newTop'; // Store the new position
         }
       }
@@ -179,6 +180,8 @@ class _ActiveSpreadState extends State<ActiveSpread> {
   }
 
   void _onCardTap(CardInfo card) {
+    if (_isNavigating) return;
+    
     if (_isAnimating == false) {
       if (!selectedCards.contains(card.id)) {
         if (selectedCards.length < widget.numberOfCards) {
@@ -188,6 +191,7 @@ class _ActiveSpreadState extends State<ActiveSpread> {
             totalselectedcards = totalselectedcards + 1;
           });
           if (selectedCards.length == widget.numberOfCards) {
+            _isNavigating = true;
             List<SelectedCard> selectedCardsList = selectedCards.map((id) {
               CardInfo card = cards.firstWhere((card) => card.id == id);
               return SelectedCard(id: card.id, name: card.name);
@@ -198,9 +202,11 @@ class _ActiveSpreadState extends State<ActiveSpread> {
                 tarotType: widget.tarotType,
                 spreadName: widget.spreadName,
               );
+              _isNavigating = false;
             });
           }
         } else {
+          _isNavigating = true;
           List<SelectedCard> selectedCardsList = selectedCards.map((id) {
             CardInfo card = cards.firstWhere((card) => card.id == id);
             return SelectedCard(id: card.id, name: card.name);
@@ -211,6 +217,7 @@ class _ActiveSpreadState extends State<ActiveSpread> {
               tarotType: widget.tarotType,
               spreadName: widget.spreadName,
             );
+            _isNavigating = false;
           });
         }
       }
@@ -222,6 +229,9 @@ class _ActiveSpreadState extends State<ActiveSpread> {
   }
 
   void _autoDeal() {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    
     int totalCards = widget.numberOfCards;
     Set<int> selectedNumbers = {};
 
@@ -247,6 +257,7 @@ class _ActiveSpreadState extends State<ActiveSpread> {
       tarotType: widget.tarotType,
       spreadName: widget.spreadName,
     );
+    _isNavigating = false;
   }
 
   void NavigateToRevealCard(
@@ -809,10 +820,7 @@ class CardWidget extends StatefulWidget {
   _CardWidgetState createState() => _CardWidgetState();
 }
 
-class _CardWidgetState extends State<CardWidget>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<Offset> _offsetAnimation;
+class _CardWidgetState extends State<CardWidget> {
 
   bool isVisible = true;
   bool isDragging = false;
@@ -822,18 +830,6 @@ class _CardWidgetState extends State<CardWidget>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 2),
-      vsync: this,
-    );
-    _offsetAnimation = Tween<Offset>(
-      begin: Offset(widget.left, widget.top),
-      end: Offset(widget.left, widget.top),
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeInOut,
-    ));
-    _controller.forward();
   }
 
 
@@ -851,12 +847,12 @@ class _CardWidgetState extends State<CardWidget>
 
     if (widget.tarotType == 'Osho Zen') {
       imageUrl = 'assets/images/cards/osho.jpg';
-      imagewidth = 45;
+      imagewidth = MediaQuery.of(context).size.width * 0.12;
       imageheight = imagewidth * oshoimageAspectRatio;
       bordercolor = Colors.white;
     } else if (widget.tarotType == 'Rider Waite') {
       imageUrl = 'assets/images/cards/rider.jpg';
-      imagewidth = 50;
+      imagewidth = MediaQuery.of(context).size.width * 0.12;
       imageheight = imagewidth * riderimageAspectRatio;
       bordercolor = Colors.black;
     }
@@ -892,11 +888,9 @@ class _CardWidgetState extends State<CardWidget>
               isDragging = false;
             });
           },
-          child: SlideTransition(
-            position: _offsetAnimation,
-            child: Transform.translate(
-                offset: Offset(position.dx, position.dy),
-                child: GestureDetector(
+          child: Transform.translate(
+              offset: Offset(position.dx, position.dy),
+              child: GestureDetector(
                   onTap: () {
                     widget.onCardTap(widget.cardInfo);
                   },
@@ -920,18 +914,11 @@ class _CardWidgetState extends State<CardWidget>
                         alignment: Alignment.center,
                       ),
                     ),
-                  ),
                 )),
           ),
         ),
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 }
 

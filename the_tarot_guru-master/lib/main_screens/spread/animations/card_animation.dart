@@ -13,6 +13,7 @@ class PositionedCardFinal extends StatefulWidget {
   final double cardWidth;
   final double cardHeight;
   final FlipCardController flipCardController;
+  final VoidCallback? onTap;
 
   const PositionedCardFinal({super.key, 
     required this.initialPosition,
@@ -24,6 +25,7 @@ class PositionedCardFinal extends StatefulWidget {
     required this.cardWidth,
     required this.cardHeight,
     required this.flipCardController,
+    this.onTap,
     this.delay = Duration.zero,
   });
 
@@ -46,18 +48,20 @@ class _PositionedCardFinalState extends State<PositionedCardFinal> with SingleTi
     );
 
     Future.delayed(widget.delay, () {
-      setState(() {
-        _animation = Tween<Offset>(
-          begin: const Offset(-1, -1),
-          end: widget.initialPosition,
-        ).animate(
-          CurvedAnimation(
-            parent: _controller,
-            curve: Curves.easeInOut,
-          ),
-        );
-        _controller.forward();
-      });
+      if (mounted) {
+        setState(() {
+          _animation = Tween<Offset>(
+            begin: Offset(widget.initialPosition.dx, widget.initialPosition.dy + 800),
+            end: widget.initialPosition,
+          ).animate(
+            CurvedAnimation(
+              parent: _controller,
+              curve: Curves.easeInOut,
+            ),
+          );
+          _controller.forward();
+        });
+      }
     });
   }
 
@@ -87,11 +91,14 @@ class _PositionedCardFinalState extends State<PositionedCardFinal> with SingleTi
               Positioned(
                 top: _animation!.value.dy,
                 left: _animation!.value.dx,
-                child: FlipCard(
-                  flipOnTouch: false,
-                  controller: widget.flipCardController,
-                  front: buildFrontCard(),
-                  back: buildBackCard(),
+                child: GestureDetector(
+                  onTap: widget.onTap,
+                  child: FlipCard(
+                    flipOnTouch: false,
+                    controller: widget.flipCardController,
+                    front: buildFrontCard(),
+                    back: buildBackCard(),
+                  ),
                 ),
               ),
             ],

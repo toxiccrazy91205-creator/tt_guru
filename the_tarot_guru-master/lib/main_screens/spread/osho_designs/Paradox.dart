@@ -170,7 +170,7 @@ class _TheParadoxScreenState extends State<TheParadoxScreen> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width * 0.9;
-    double screenHeight = MediaQuery.of(context).size.height * 0.7;
+    double screenHeight = MediaQuery.of(context).size.height * 0.75;
     double imageAspectRatio = 671 / 457;
 
     double containerWidth = screenWidth / 3 + 15;
@@ -321,11 +321,10 @@ class _TheParadoxScreenState extends State<TheParadoxScreen> {
                               ),
                             ],
                           ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card1Controller, card1Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                   flipCardController: _card1Controller,
                                   initialPosition: Offset(0, (screenHeight/2+(containerHeightWithAspectRatio/3-20))),// Align to bottom left
                                   containerChild: Container(
@@ -342,12 +341,10 @@ class _TheParadoxScreenState extends State<TheParadoxScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card2Controller, card2Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                   flipCardController: _card2Controller,
                                   initialPosition: Offset((screenWidth/2)-(containerWidth/2+10), screenHeight/2-(containerHeightWithAspectRatio/3+53)),// Align to bottom left
                                   containerChild: Container(
@@ -364,12 +361,10 @@ class _TheParadoxScreenState extends State<TheParadoxScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                               ),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: () => flipCard(_card3Controller, card3Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card3Controller, card3Status),
                                   flipCardController: _card3Controller,
                                   initialPosition: Offset((screenWidth/2)+(containerWidth/4-9), (screenHeight/2-(containerHeightWithAspectRatio+(containerHeightWithAspectRatio/2+7)))), // Align to bottom left
                                   containerChild: Container(
@@ -386,7 +381,6 @@ class _TheParadoxScreenState extends State<TheParadoxScreen> {
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                               ),
                             ),
-                          ),
 
                           Stack(
                             children: [

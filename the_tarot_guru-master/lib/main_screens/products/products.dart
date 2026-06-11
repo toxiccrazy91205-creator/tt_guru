@@ -33,10 +33,22 @@ class _ProductsState extends State<Products> {
     var res = await http.post(Uri.parse(uri), body: requestBody);
 
     if (res.statusCode == 200) {
-      setState(() {
-        productList = json.decode(res.body);
-        isLoading = false; // Set loading state to false when products are loaded
-      });
+      try {
+        String responseBody = res.body;
+        int jsonStartIndex = responseBody.indexOf('[');
+        if (jsonStartIndex != -1) {
+          responseBody = responseBody.substring(jsonStartIndex);
+        }
+        setState(() {
+          productList = json.decode(responseBody);
+          isLoading = false; // Set loading state to false when products are loaded
+        });
+      } catch (e) {
+        setState(() {
+          isLoading = false;
+        });
+        print('Error decoding products: $e');
+      }
     } else {
       // Handle error response
       setState(() {

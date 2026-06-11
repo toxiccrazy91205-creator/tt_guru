@@ -574,8 +574,10 @@ class _TheMirrorScreenState extends State<TheMirrorScreen> {
                       ),
                       width: screenWidth,
                       height: screenHeight,
-                      child: Stack(
-                        children: [
+                      child: Transform.scale(
+                        scale: 1.25,
+                        child: Stack(
+                          children: [
                           Align(
                               alignment: Alignment.center,
                               child: Column(
@@ -1393,6 +1395,7 @@ class _TheMirrorScreenState extends State<TheMirrorScreen> {
                                 ],
                               )),
                         ],
+                      ),
                       ),
                     ),
                   ),

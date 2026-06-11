@@ -250,7 +250,7 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
   Widget build(BuildContext context) {
     // Define screen dimensions and container height
     double screenWidth = MediaQuery.of(context).size.width * 0.9;
-    double screenHeight = MediaQuery.of(context).size.height * 0.7;
+    double screenHeight = MediaQuery.of(context).size.height * 0.75;
     double imageAspectRatio = 2600 / 1480;
 
     double containerWidth = screenWidth / 7 - 5;
@@ -465,11 +465,10 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                           ), //7th
 
 
-                          GestureDetector(
-                            onTap: () => flipCard(_card1Controller, card1Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                   flipCardController: _card1Controller,
                                   initialPosition: Offset(screenWidth/2 - containerWidth/2 - (containerWidth * 3),screenHeight/2 - containerHeightWithAspectRatio/2 + (containerHeightWithAspectRatio * 1)), // Align to bottom left
                                   containerChild: Container(
@@ -485,13 +484,11 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                                   cardHeight: containerHeightWithAspectRatio,
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                               ),
-                            ),
-                          ), //1st
-                          GestureDetector(
-                            onTap: () => flipCard(_card2Controller, card2Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                            ), //1st
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                   flipCardController: _card2Controller,
                                   initialPosition: Offset(screenWidth/2 - containerWidth/2 - (containerWidth * 2),screenHeight/2 - containerHeightWithAspectRatio/2), // Align to bottom left
                                   containerChild: Container(
@@ -507,13 +504,11 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                                   cardHeight: containerHeightWithAspectRatio,
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                               ),
-                            ),
-                          ), //2nd
-                          GestureDetector(
-                            onTap: () => flipCard(_card5Controller, card5Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                            ), //2nd
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card5Controller, card5Status),
                                   flipCardController: _card5Controller,
                                   initialPosition: Offset(screenWidth/2 - containerWidth/2 - (containerWidth * 1),screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio), // Align to bottom left
                                   containerChild: Container(
@@ -529,13 +524,11 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                                   cardHeight: containerHeightWithAspectRatio,
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                               ),
-                            ),
-                          ), //3rd
-                          GestureDetector(
-                            onTap: () => flipCard(_card3Controller, card3Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                            ), //3rd
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card3Controller, card3Status),
                                   flipCardController: _card3Controller,
                                   initialPosition: Offset(screenWidth/2 - containerWidth/2,screenHeight/2 - containerHeightWithAspectRatio/2 - (containerHeightWithAspectRatio*2)), // Align to bottom left
                                   containerChild: Container(
@@ -551,13 +544,11 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                                   cardHeight: containerHeightWithAspectRatio,
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image4category/$image4'
                               ),
-                            ),
-                          ), //4th
-                          GestureDetector(
-                            onTap: () => flipCard(_card4Controller, card4Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                            ), //4th
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card4Controller, card4Status),
                                   flipCardController: _card4Controller,
                                   initialPosition: Offset(screenWidth/2 - containerWidth/2 + (containerWidth * 1),screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio), // Align to bottom left
                                   containerChild: Container(
@@ -573,13 +564,11 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                                   cardHeight: containerHeightWithAspectRatio,
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image6category/$image6'
                               ),
-                            ),
-                          ), //6th
-                          GestureDetector(
-                            onTap: () => flipCard(_card6Controller, card6Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                            ), //6th
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card6Controller, card6Status),
                                   flipCardController: _card6Controller,
                                   initialPosition: Offset(screenWidth/2 - containerWidth/2 + (containerWidth * 2),screenHeight/2 - containerHeightWithAspectRatio/2), // Align to bottom left
                                   containerChild: Container(
@@ -595,13 +584,11 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                                   cardHeight: containerHeightWithAspectRatio,
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image5category/$image5'
                               ),
-                            ),
-                          ), //5th
-                          GestureDetector(
-                            onTap: () => flipCard(_card7Controller, card7Status),
-                            child: Align(
-                              alignment: Alignment.center,
-                              child: PositionedCardFinal(
+                            ), //5th
+                          Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card7Controller, card7Status),
                                   flipCardController: _card7Controller,
                                   initialPosition: Offset(screenWidth/2 - containerWidth/2 + (containerWidth * 3),screenHeight/2 - containerHeightWithAspectRatio/2 + (containerHeightWithAspectRatio)), // Align to bottom left
                                   containerChild: Container(
@@ -617,8 +604,7 @@ class _RiderHarshuShuCardScreenState extends State<RiderHarshuShuCardScreen> {
                                   cardHeight: containerHeightWithAspectRatio,
                                   backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image7category/$image7'
                               ),
-                            ),
-                          ), //7th
+                            ), //7th
 
                           Positioned(
                             top: screenHeight/2 - containerHeightWithAspectRatio/2 + (containerHeightWithAspectRatio * 1),

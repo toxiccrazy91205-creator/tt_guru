@@ -328,8 +328,10 @@ class _TheFlyingBirdScreenState extends State<TheFlyingBirdScreen> {
                       ),
                       width: screenWidth,
                       height: screenHeight,
-                      child: Stack(
-                        children: [
+                      child: Transform.scale(
+                        scale: 1.25,
+                        child: Stack(
+                          children: [
                           Align(
                             alignment: Alignment.center,
                             child: Row(
@@ -674,6 +676,7 @@ class _TheFlyingBirdScreenState extends State<TheFlyingBirdScreen> {
                             ),
                           ),
                         ],
+                      ),
                       ),
                     ),
                   ),

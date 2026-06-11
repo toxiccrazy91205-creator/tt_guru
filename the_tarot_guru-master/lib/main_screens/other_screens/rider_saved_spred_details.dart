@@ -124,7 +124,6 @@ class _TheSavedSpreadDetailsScreenRiderState extends State<RiderSavedSpreadDetai
                   Container(
                     margin: const EdgeInsets.only(top: 50,bottom: 10),
                     padding: const EdgeInsets.fromLTRB(10, 40, 10, 10),
-                    height: MediaQuery.of(context).size.height * 0.85,
                     width: MediaQuery.of(context).size.width * 0.95,
                     child: FutureBuilder<List<dynamic>>(
                       future: fetchData(),
@@ -137,6 +136,8 @@ class _TheSavedSpreadDetailsScreenRiderState extends State<RiderSavedSpreadDetai
                         } else {
                           List<dynamic> cardData = snapshot.data!;
                           return ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
                             itemCount: cardData.length,
                             itemBuilder: (context, index) {
                               var currentCard = cardData[index];

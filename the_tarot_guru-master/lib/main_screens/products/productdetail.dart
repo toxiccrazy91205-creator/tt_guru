@@ -59,20 +59,30 @@ class _ProductDetailsState extends State<ProductInfoScreen>
     var res = await http.post(Uri.parse(uri), body: requestBody);
 
     if (res.statusCode == 200) {
-      List<dynamic> jsonResponse = json.decode(res.body);
-      if (jsonResponse.isNotEmpty) {
-        Map<String, dynamic> productData = jsonResponse[0];
-        ProductName = productData['title'];
-        ProductDiscription = productData['description'];
-        ProductPrice = double.parse(productData['price']);
-        ProductFirstImage = productData['images'][0]['image_url'];
-        if (productData['images'].length > 1 &&
-            productData['images'][1] != null) {
-          ProductSecondImage = productData['images'][1]['image_url'];
-        } else {
-          ProductSecondImage = ProductFirstImage;
+      try {
+        String responseBody = res.body;
+        int jsonStartIndex = responseBody.indexOf('[');
+        if (jsonStartIndex != -1) {
+          responseBody = responseBody.substring(jsonStartIndex);
         }
-      } else {
+        List<dynamic> jsonResponse = json.decode(responseBody);
+        if (jsonResponse.isNotEmpty) {
+          Map<String, dynamic> productData = jsonResponse[0];
+          setState(() {
+            ProductName = productData['title'] ?? "";
+            ProductDiscription = productData['description'] ?? "";
+            ProductPrice = double.parse(productData['price'] ?? "0");
+            ProductFirstImage = productData['images'][0]['image_url'];
+            if (productData['images'].length > 1 &&
+                productData['images'][1] != null) {
+              ProductSecondImage = productData['images'][1]['image_url'];
+            } else {
+              ProductSecondImage = ProductFirstImage;
+            }
+          });
+        }
+      } catch (e) {
+        print('Error decoding product info: $e');
       }
     } else {
     }

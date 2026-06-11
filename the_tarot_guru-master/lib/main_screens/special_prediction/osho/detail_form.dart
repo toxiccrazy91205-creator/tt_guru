@@ -49,7 +49,7 @@ class _OshoSpecialPredictionDetailFormScreenState extends State<OshoSpecialPredi
 
   void _generateRandomNumbers() {
     final random = Random();
-    _randomNumbers = List.generate(4, (_) => random.nextInt(79) + 1);
+    _randomNumbers = List.generate(4, (_) => random.nextInt(78) + 1);
   }
 
   Future<void> _selectDateOfBirth(BuildContext context) async {
@@ -87,41 +87,54 @@ class _OshoSpecialPredictionDetailFormScreenState extends State<OshoSpecialPredi
       });
 
       final url = Uri.parse('https://thetarotguru.com/tarotapi/specialfeatures/specialprediction.php'); // API endpoint
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: json.encode({
-          'type': "osho",
-          'userId': _userId,
-          'name': _name,
-          'dateOfBirth': _dateOfBirth?.toIso8601String(),
-          'birthTime': _birthTime != null ? '${_birthTime!.hour}:${_birthTime!.minute}' : null,
-          'randomNumbers': _randomNumbers,
-        }),
-      );
+      try {
+        final response = await http.post(
+          url,
+          headers: {'Content-Type': 'application/json'},
+          body: json.encode({
+            'type': "osho",
+            'userId': _userId,
+            'name': _name,
+            'dateOfBirth': _dateOfBirth?.toIso8601String(),
+            'birthTime': _birthTime != null ? '${_birthTime!.hour}:${_birthTime!.minute}' : null,
+            'randomNumbers': _randomNumbers,
+          }),
+        );
 
+        setState(() {
+          _isLoading = false;
+        });
 
-      setState(() {
-        _isLoading = false;
-      });
-
-      if (response.statusCode == 200) {
-        // Navigate to the next screen with the random numbers
+        if (response.statusCode == 200) {
+          // Navigate to the next screen with the random numbers
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => SpecialPredictionOshoPrediction(randomNumbers: _randomNumbers),
+            ),
+          );
+          print('Body is : ${response.body}');
+        } else {
+          // Navigate to the next screen with the random numbers anyway
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => SpecialPredictionOshoPrediction(randomNumbers: _randomNumbers),
+            ),
+          );
+        }
+      } catch (e) {
+        setState(() {
+          _isLoading = false;
+        });
+        print('Error submitting form: $e');
+        // Navigate to the next screen even if API fails (e.g. CORS on web)
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => SpecialPredictionOshoPrediction(randomNumbers: _randomNumbers),
           ),
         );
-        print('Body is : ${response.body}');
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Sucess.'),
-        ));
-      } else {
-        // Handle error
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Failed to submit details.'),
-        ));
       }
     }
   }

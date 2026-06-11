@@ -277,7 +277,7 @@ List<dynamic> cardData = [];
 Widget build(BuildContext context) {
 
   double screenWidth = MediaQuery.of(context).size.width * 0.9;
-  double screenHeight = MediaQuery.of(context).size.height * 0.7;
+  double screenHeight = MediaQuery.of(context).size.height * 0.75;
   double imageAspectRatio = 2600 / 1480;
 
   double containerWidth = screenWidth / 3-10;
@@ -475,11 +475,10 @@ Widget build(BuildContext context) {
                                     ),
                                   ), // 6thw
 
-                                  GestureDetector(
-                                    onTap: () => flipCard(_card1Controller, card1Status),
-                                    child: Align(
-                                      alignment: Alignment.center,
-                                      child: PositionedCardFinal(
+                                  Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                           flipCardController: _card1Controller,
                                           initialPosition: Offset(screenWidth/2 - containerWidth/2 - containerWidth - 10,screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio/2 - 5), // Align to bottom left
                                           containerChild: Container(
@@ -496,12 +495,10 @@ Widget build(BuildContext context) {
                                           backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                                       ),
                                     ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => flipCard(_card2Controller, card2Status),
-                                    child: Align(
-                                      alignment: Alignment.center,
-                                      child: PositionedCardFinal(
+                                  Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                           flipCardController: _card2Controller,
                                           initialPosition: Offset(screenWidth/2 - containerWidth/2,screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio/2 - 5), // Align to bottom left
                                           containerChild: Container(
@@ -518,12 +515,10 @@ Widget build(BuildContext context) {
                                           backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                                       ),
                                     ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => flipCard(_card3Controller, card3Status),
-                                    child: Align(
-                                      alignment: Alignment.center,
-                                      child: PositionedCardFinal(
+                                  Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card3Controller, card3Status),
                                           flipCardController: _card3Controller,
                                           initialPosition: Offset(screenWidth/2 - containerWidth/2 + containerWidth + 10, screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio/2 - 5), // Align to bottom left
                                           containerChild: Container(
@@ -540,12 +535,10 @@ Widget build(BuildContext context) {
                                           backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                                       ),
                                     ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => flipCard(_card4Controller, card4Status),
-                                    child: Align(
-                                      alignment: Alignment.center,
-                                      child: PositionedCardFinal(
+                                  Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card4Controller, card4Status),
                                           flipCardController: _card4Controller,
                                           initialPosition: Offset( screenWidth/2 - containerWidth/2 - containerWidth - 10,screenHeight/2 - containerHeightWithAspectRatio/2 + containerHeightWithAspectRatio/2 +5), // Align to bottom left
                                           containerChild: Container(
@@ -562,12 +555,10 @@ Widget build(BuildContext context) {
                                           backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image4category/$image4'
                                       ),
                                     ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => flipCard(_card5Controller, card5Status),
-                                    child: Align(
-                                      alignment: Alignment.center,
-                                      child: PositionedCardFinal(
+                                  Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card5Controller, card5Status),
                                           flipCardController: _card5Controller,
                                           initialPosition: Offset(screenWidth/2 - containerWidth/2,screenHeight/2 - containerHeightWithAspectRatio/2 + containerHeightWithAspectRatio/2 + 5), // Align to bottom left
                                           containerChild: Container(
@@ -584,12 +575,10 @@ Widget build(BuildContext context) {
                                           backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image5category/$image5'
                                       ),
                                     ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => flipCard(_card6Controller, card6Status),
-                                    child: Align(
-                                      alignment: Alignment.center,
-                                      child: PositionedCardFinal(
+                                  Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card6Controller, card6Status),
                                           flipCardController: _card6Controller,
                                           initialPosition: Offset(screenWidth/2 - containerWidth/2 + containerWidth + 10,screenHeight/2 - containerHeightWithAspectRatio/2 + containerHeightWithAspectRatio/2 +5), // Align to bottom left
                                           containerChild: Container(
@@ -606,7 +595,6 @@ Widget build(BuildContext context) {
                                           backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image6category/$image6'
                                       ),
                                     ),
-                                  ),
 
                                   Positioned(
                                     top: screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio/2 - 5,

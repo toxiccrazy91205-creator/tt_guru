@@ -501,7 +501,7 @@ void NavigateToNext(
 Widget build(BuildContext context) {
 
   double screenWidth = MediaQuery.of(context).size.width * 0.9;
-  double screenHeight = MediaQuery.of(context).size.height * 0.7;
+  double screenHeight = MediaQuery.of(context).size.height * 0.75;
   double imageAspectRatio = 2600 / 1480;
 
   double containerWidth = screenWidth / 7;

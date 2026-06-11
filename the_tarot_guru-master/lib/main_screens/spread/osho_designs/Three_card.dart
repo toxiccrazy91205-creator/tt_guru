@@ -293,11 +293,10 @@ class _TheThreeCardScreenState extends State<TheThreeCardSpread> with TickerProv
                                   ],
                                 ),
                               ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card1Controller, card1Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card1Controller, card1Status),
                                       flipCardController: _card1Controller,
                                       initialPosition: Offset(((screenWidth/3)/3)-33,(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -314,12 +313,10 @@ class _TheThreeCardScreenState extends State<TheThreeCardSpread> with TickerProv
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card2Controller, card2Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card2Controller, card2Status),
                                       flipCardController: _card2Controller,
                                       initialPosition: Offset(screenWidth/3+5,(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -336,12 +333,10 @@ class _TheThreeCardScreenState extends State<TheThreeCardSpread> with TickerProv
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                                   ),
                                 ),
-                              ),
-                              GestureDetector(
-                                onTap: () => flipCard(_card3Controller, card3Status),
-                                child: Align(
+                              Align(
                                   alignment: Alignment.center,
                                   child: PositionedCardFinal(
+                                      onTap: () => flipCard(_card3Controller, card3Status),
                                       flipCardController: _card3Controller,
                                       initialPosition: Offset((screenWidth-(screenWidth / 3)+3),(screenHeight/2)-(containerHeightWithAspectRatio/2)), // Align to bottom left
                                       containerChild: Container(
@@ -358,7 +353,6 @@ class _TheThreeCardScreenState extends State<TheThreeCardSpread> with TickerProv
                                       backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                                   ),
                                 ),
-                              ),
                               Align(
                                 alignment: Alignment.bottomLeft,
                                 child: Column(

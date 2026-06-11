@@ -531,7 +531,7 @@ class _RiderCircularCardScreenState extends State<RiderCircularCardScreen> {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width * 0.9;
-    double screenHeight = MediaQuery.of(context).size.height * 0.7;
+    double screenHeight = MediaQuery.of(context).size.height * 0.75;
     double imageAspectRatio = 2600 / 1480;
 
     double containerWidth = screenWidth / 10;
@@ -608,7 +608,9 @@ class _RiderCircularCardScreenState extends State<RiderCircularCardScreen> {
                       ),
                       width: screenWidth,
                       height: screenHeight,
-                      child: Stack(
+                      child: Transform.scale(
+                        scale: 1.25,
+                        child: Stack(
                         children: [
                           Positioned(
                             top: screenHeight/2 - containerHeightWithAspectRatio/2,
@@ -1358,6 +1360,7 @@ class _RiderCircularCardScreenState extends State<RiderCircularCardScreen> {
                     ),
                   ),
                 ),
+              ),
                 RevealCard(
                   text: buttonText,
                   onPressed: () {

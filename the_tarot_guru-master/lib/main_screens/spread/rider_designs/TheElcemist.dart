@@ -276,7 +276,7 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
   Widget build(BuildContext context) {
 
     double screenWidth = MediaQuery.of(context).size.width * 0.9;
-    double screenHeight = MediaQuery.of(context).size.height * 0.7;
+    double screenHeight = MediaQuery.of(context).size.height * 0.75;
     double imageAspectRatio = 2600 / 1480;
 
     double containerWidth = screenWidth / 6;
@@ -478,11 +478,10 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
 
 
 
-                                    GestureDetector(
+                                    Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
                                       onTap: () => flipCard(_card1Controller, card1Status),
-                                      child: Align(
-                                        alignment: Alignment.center,
-                                        child: PositionedCardFinal(
                                             flipCardController: _card1Controller,
                                             initialPosition: Offset(screenWidth/2 - containerWidth/2,screenHeight/2 - containerHeightWithAspectRatio/2 -containerHeightWithAspectRatio-containerHeightWithAspectRatio), // Align to bottom left
                                             containerChild: Container(
@@ -499,12 +498,10 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
                                             backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image1category/$image1'
                                         ),
                                       ),
-                                    ),
-                                    GestureDetector(
+                                    Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
                                       onTap: () => flipCard(_card2Controller, card2Status),
-                                      child: Align(
-                                        alignment: Alignment.center,
-                                        child: PositionedCardFinal(
                                             flipCardController: _card2Controller,
                                             initialPosition: Offset(screenWidth/2 - containerWidth*2,screenHeight/2 - containerHeightWithAspectRatio/2+containerHeightWithAspectRatio/2 + 15), // Align to bottom left
                                             containerChild: Container(
@@ -521,12 +518,10 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
                                             backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image2category/$image2'
                                         ),
                                       ),
-                                    ),
-                                    GestureDetector(
+                                    Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
                                       onTap: () => flipCard(_card3Controller, card3Status),
-                                      child: Align(
-                                        alignment: Alignment.center,
-                                        child: PositionedCardFinal(
                                             flipCardController: _card3Controller,
                                             initialPosition: Offset(screenWidth/2 + containerWidth,screenHeight/2 - containerHeightWithAspectRatio/2+containerHeightWithAspectRatio/2 + 15), // Align to bottom left
                                             containerChild: Container(
@@ -543,12 +538,10 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
                                             backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image3category/$image3'
                                         ),
                                       ),
-                                    ),
-                                    GestureDetector(
+                                    Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
                                       onTap: () => flipCard(_card4Controller, card4Status),
-                                      child: Align(
-                                        alignment: Alignment.center,
-                                        child: PositionedCardFinal(
                                             flipCardController: _card4Controller,
                                             initialPosition: Offset( screenWidth/2 - containerWidth *2,screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio/2 -15), // Align to bottom left
                                             containerChild: Container(
@@ -565,12 +558,10 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
                                             backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image4category/$image4'
                                         ),
                                       ),
-                                    ),
-                                    GestureDetector(
+                                    Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
                                       onTap: () => flipCard(_card5Controller, card5Status),
-                                      child: Align(
-                                        alignment: Alignment.center,
-                                        child: PositionedCardFinal(
                                             flipCardController: _card5Controller,
                                             initialPosition: Offset(screenWidth/2 + containerWidth,screenHeight/2 - containerHeightWithAspectRatio/2 - containerHeightWithAspectRatio/2 -15), // Align to bottom left
                                             containerChild: Container(
@@ -587,12 +578,10 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
                                             backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image5category/$image5'
                                         ),
                                       ),
-                                    ),
-                                    GestureDetector(
+                                    Align(
+                                  alignment: Alignment.center,
+                                  child: PositionedCardFinal(
                                       onTap: () => flipCard(_card6Controller, card6Status),
-                                      child: Align(
-                                        alignment: Alignment.center,
-                                        child: PositionedCardFinal(
                                             flipCardController: _card6Controller,
                                             initialPosition: Offset(screenWidth/2 - containerWidth/2,screenHeight/2 - containerHeightWithAspectRatio/2 +containerHeightWithAspectRatio + containerHeightWithAspectRatio), // Align to bottom left
                                             containerChild: Container(
@@ -609,7 +598,6 @@ class _RiderElcemistCardScreenState extends State<RiderElcemistCardScreen> with 
                                             backImageChild: 'assets/images/tarot_cards/${widget.tarotType}/$image6category/$image6'
                                         ),
                                       ),
-                                    ),
 
                                     Positioned(
                                       top: screenHeight/2 - containerHeightWithAspectRatio/2 -containerHeightWithAspectRatio-containerHeightWithAspectRatio,

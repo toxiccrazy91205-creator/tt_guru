@@ -155,7 +155,6 @@ class _TheSpreadDetailsScreenState extends State<TheRiderSpreadDetailsScreen> {
                     child: SingleChildScrollView(
                         scrollDirection: Axis.vertical,
                         child: Container(
-                          height: MediaQuery.of(context).size.height * 0.85,
                           decoration: BoxDecoration(
                             color: Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
@@ -170,8 +169,10 @@ class _TheSpreadDetailsScreenState extends State<TheRiderSpreadDetailsScreen> {
                                 return Text('Error: ${snapshot.error}');
                               } else {
                                 List<dynamic> cardData = snapshot.data!;
-                                return ListView.builder(
-                                  itemCount: cardData.length,
+                                  return ListView.builder(
+                                    shrinkWrap: true,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemCount: cardData.length,
                                   itemBuilder: (context, index) {
                                     var currentCard = cardData[index];
                                     return Container(

@@ -494,8 +494,10 @@ class _TheUnificationScreenState extends State<TheUnificationScreen> {
                       ),
                       width: screenWidth,
                       height: screenHeight,
-                      child: Stack(
-                        children: [
+                      child: Transform.scale(
+                        scale: 1.25,
+                        child: Stack(
+                          children: [
                           Positioned(
                             top: screenHeight/2-containerHeightWithAspectRatio/2 - (containerHeightWithAspectRatio*2),
                             left: screenWidth/2-containerWidth/2,
@@ -1071,6 +1073,7 @@ class _TheUnificationScreenState extends State<TheUnificationScreen> {
                             ),
                           ),
                         ],
+                      ),
                       ),
                     ),
                   ),
